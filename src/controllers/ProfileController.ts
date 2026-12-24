@@ -1,6 +1,6 @@
 import type { Collection, Document } from "mongodb";
 import type { Request, Response } from "express";
-import type User from "../types/User.ts";
+import type User from "../types/UserIF.ts";
 
 export default class ProfileController {
   private users: Collection<User> | undefined;
@@ -71,5 +71,13 @@ export default class ProfileController {
         .status(500)
         .json({ error: "Something went wrong on the server side." });
     }
+  }
+
+  async GetUsernameFromId(_id: string) {
+    const user = await this.users?.findOne(
+      { _id },
+      { projection: { username: 1 } },
+    );
+    return user ? user.username : false;
   }
 }

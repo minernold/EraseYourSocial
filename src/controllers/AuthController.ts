@@ -2,7 +2,7 @@ import { type Request, type Response, type NextFunction, json } from "express";
 import type { Collection, Document } from "mongodb";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import type User from "../types/User.ts";
+import type User from "../types/UserIF.ts";
 
 export default class AuthController {
   private SaltRounds: number;
@@ -87,7 +87,7 @@ export default class AuthController {
     let { email, password, username, birthDate } = req.body;
 
     if (!email.includes("@") || !email.includes("."))
-      return res.status(400).json({ error: "This email doesn't exist!" });
+      return res.status(400).json({ error: "The given email doesn't exist!" });
 
     if ((await this.users?.findOne({ email: email })) != undefined)
       return res
